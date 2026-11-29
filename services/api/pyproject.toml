@@ -1,7 +1,7 @@
 [project]
 name = "shortener-api"
 version = "0.1.0"
-description = "Add your description here"
+description = "API de création des liens courts et de consultation des statistiques"
 requires-python = ">=3.12"
 dependencies = []
 

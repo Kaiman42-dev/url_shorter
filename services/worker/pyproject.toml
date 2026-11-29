@@ -1,7 +1,7 @@
 [project]
 name = "shortener-worker"
 version = "0.1.0"
-description = "Add your description here"
+description = "consomme les événements de clic et met a jour les compteurs dans PostgreSQL"
 requires-python = ">=3.12"
 dependencies = []
 

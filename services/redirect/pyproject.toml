@@ -1,7 +1,7 @@
 [project]
 name = "shortener-redirect"
 version = "0.1.0"
-description = "Add your description here"
+description = "Redirige un code court vers son URL d'origine et publie l'événement de clic"
 requires-python = ">=3.12"
 dependencies = []
 
