@@ -11,3 +11,10 @@ SessionLocal = sessionmaker(bind=engine) # create a session factory that will be
 
 class Base(DeclarativeBase):
     pass
+
+def get_session():
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()
