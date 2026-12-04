@@ -1,5 +1,3 @@
-
-
 def test_create_link_returns_201(client):
     response = client.post("/links", json={"target_url": "https://exemple.fr/"})
     assert response.status_code == 201
