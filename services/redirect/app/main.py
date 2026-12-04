@@ -16,6 +16,7 @@ app = FastAPI()
 def healthz():
     return {"status": "ok"}
 
+
 @app.get("/readyz")
 def readyz(session: Annotated[Session, Depends(get_session)]):
     try:
@@ -23,6 +24,7 @@ def readyz(session: Annotated[Session, Depends(get_session)]):
     except SQLAlchemyError as exc:
         raise HTTPException(status_code=503, detail="database unavailable") from exc
     return {"status": "ready"}
+
 
 @app.get("/{code}")
 def redirect(code: str, session: Annotated[Session, Depends(get_session)]):

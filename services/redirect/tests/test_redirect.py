@@ -17,5 +17,6 @@ def test_redirect_known_code_returns_302(client, db_session):
 def test_healthz(client):
     assert client.get("/healthz").json() == {"status": "ok"}
 
+
 def test_readyz_returns_200_when_db_reachable(client):
     assert client.get("/readyz").status_code == 200
