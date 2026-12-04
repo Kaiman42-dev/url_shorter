@@ -11,9 +11,7 @@ from sqlalchemy.pool import StaticPool
 from app.db import Base, get_session
 from app.main import app
 
-engine = create_engine(
-    "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
-)
+engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
 TestingSession = sessionmaker(bind=engine)
 
 

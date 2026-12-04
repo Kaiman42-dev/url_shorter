@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
-from sqlalchemy.exc import IntegrityError, SQLALchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.sql import text
 
@@ -12,9 +12,11 @@ from app.shortcode import generate_code
 
 app = FastAPI()
 
+
 @app.get("/healthz")
 def healthz():
     return {"status": "ok"}
+
 
 @app.get("/readyz")
 def readyz(session: Annotated[Session, Depends(get_session)]):
@@ -23,6 +25,7 @@ def readyz(session: Annotated[Session, Depends(get_session)]):
     except SQLAlchemyError as exc:
         raise HTTPException(status_code=503, detail="database unavailable") from exc
     return {"status": "ready"}
+
 
 @app.post("/links", response_model=LinkOut, status_code=201)
 def create_link(payload: LinkCreate, session: Annotated[Session, Depends(get_session)]):
